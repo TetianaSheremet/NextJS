@@ -1,0 +1,19 @@
+import React from 'react';
+import { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'UsersLayout metadata',
+  description:'UsersLayout description'
+};
+
+type Props = { children: React.ReactNode };
+
+const UsersLayout = ({ children }: Props) => {
+  return (
+    <>
+      {children}
+    </>
+  );
+};
+
+export default UsersLayout;
