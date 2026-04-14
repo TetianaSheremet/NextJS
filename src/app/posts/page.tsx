@@ -1,9 +1,12 @@
+import {PostsComponent} from "@/components/posts/PostsComponent";
+
 const PostsPage = ()=>{
 
     return (
 
         <div>
-            posts page
+           <PostsComponent/>
+
         </div>
     )
 }

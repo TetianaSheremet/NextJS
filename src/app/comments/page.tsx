@@ -1,9 +1,15 @@
+import {CommentsComponent} from "@/components/comments/CommentsComponent";
+
 const CommentsPage = ()=>
 {
 
     return (
 
-        <div>comments page</div>
+        <div>
+
+
+            <CommentsComponent/>
+        </div>
     )
 }
 

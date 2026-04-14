@@ -1,8 +1,11 @@
 import React, {FC} from 'react';
 import {Metadata} from "next";
+import {SearchParams} from "next/dist/server/request/search-params";
+import {IComment} from "@/models/IComment";
 
 type Props ={
-    params:{id:string}
+    params:Promise<{id:string}>,
+    searchParams : Promise<SearchParams>
 }
 
 export const generateMetadata =async ({params}:Props):Promise <Metadata>=>{
@@ -15,12 +18,21 @@ return {
 }}
 
 
-const CommentPage:FC<Props> = async ({params}) => {
+const CommentPage:FC<Props> = async ({searchParams}) => {
 
-    const {id} = await params
+
+    const {data} = await searchParams
+
+    let obj = null
+
+    if(typeof data === 'string'){
+
+        obj =  JSON.parse(data) as IComment
+    }
+
     return (
         <div>
-            Comment Page {id}
+            {obj&& <>Comment : {obj.id} {obj.body}</>}
         </div>
     );
 };
